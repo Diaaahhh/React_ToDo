@@ -1,0 +1,120 @@
+######### Attributes, If Statements, Components, Class Components, Props #########
+
+**** React JSX Attributes ****
+1. className instead fo class
+2. write js inside "{ }"
+3. use camelCase for event attributes
+4. If you pass no value for an attribute, JSX treats it as true
+  Example : 
+  <button onClick={myfunc} disabled>Click me</button>  // disabled={true}
+5. The style attribute in JSX only accepts a JavaScript object with camelCased CSS property names, rather than a CSS string (as in HTML).
+
+**** React JSX If Statements ****
+1. Write if statements outside of the JSX code or 
+2. Use ternary expressions instead
+
+**** React Components ****
+1. Components come in two types, Class components (old approach, not recommended) and Function components
+2. The component's name MUST start with an upper case letter.
+3. Arguments can be passed into a component as props, which stands for properties.
+4. The filename of components must start with an uppercase character.
+
+
+
+######### Class Components, Props, Destructuring Props, Props Children, Events, Conditional Rendering, Lists, Forms, Submit Forms, Textarea, Select #########
+
+**** Class Components ****
+1. Feel free to skip this section, and use Function Components instead.
+
+**** React Props ****
+1. Syntax example:
+   {
+    <Car brand="ford", colour="red"/>
+   }
+
+   {
+    function Car(props){
+      <h1> props.brand props.colour <h1/>
+    }
+   }
+
+2. Strings can be sent inside quotes as in the examples above, but numbers, variables, and objects need to be sent inside curly brackets.
+3. The component treats objects like objects, and you can use the dot notation to access the properties. Example:<h2>My {props.carinfo.name} {props.carinfo.model}!</h2>
+4 . Array props can be accessed using the indexes. Example: <h2>My car is a {props.carinfo[0]} {props.carinfo[1]}!</h2>
+
+**** Destructuring Props ****
+ 
+1. function1 sends multiple props but function2 doesn't recieves all using "{ }". Example: "function Car({color}){ }"
+2. function2 can recieve alll while using only a few. Example: "const {brand, model} = props;"
+3. In 2 you have to use variables brand and model to get values of brand and model.
+4. When you don't know how many properties you will receive, you can use the ...rest operator.
+Example: "function Car({color, brand, ...rest}) { }"
+5. If a property has no value, the default value will be used.
+Example: "
+createRoot(document.getElementById('root')).render(
+  <Car brand="Ford" />
+);
+
+function Car({color = "blue", brand}) { }"
+
+
+**** React Props Children ****
+
+1. We can send props using <Car> Here the props will be written. Basically HTML <Car/>. It will be distructured as "{props.children}".
+
+
+**** React Events ****
+1. React events are written in camelCase syntax
+2. React event handlers are written inside curly braces: onClick={shoot}  instead of onclick="shoot()".
+3. To pass an argument to an event handler, use an arrow function: "<button onClick={() => shoot("Goal!")}>Take the shot!</button>"
+4. We can pass the React event to the event handler: "<button onClick={(event) => shoot("Goal!", event)}>Take the shot!</button>"
+
+
+**** React Conditional Rendering ****
+
+1. Logical && Operator:
+"{props.brand && <h1>My car is a {props.brand}!</h1>}" here if props.brand has no value the h1 won't be rendered.
+2. Ternary Operator:
+"{ isGoal ? <MadeGoal/> : <MissedGoal/> }"
+
+
+**** React Lists ****
+
+1. <ul>
+        {cars.map((car) => <li key={car.id}>I am a { car.brand }</li>)}
+    </ul>
+2. If an item is updated or removed, only that item will be re-rendered instead of the entire list if we use key.
+3. Using array indexes as keys (not recommended for dynamic lists):
+<ul>
+        {cars.map((car, index) => <li key={index}>I am a { car }</li>)}
+</ul>
+
+
+**** React Forms ****
+
+1. React provides a way to manage form data through component state, leading to what are known as "controlled components."
+2. <form>, <label>, <input type value onChange/>, setName(e.target.value);
+3. Every data is stored inside useState using function "onChange"
+
+**** React Submit Forms ****
+
+1. "<form onSubmit={handleSubmit}> <input type="submit" /> </form>" and there will be a function named  handleSubmit
+2. " function handleSubmit(e) {
+    e.preventDefault();
+    alert(name);
+  }" ====> e.preventDefault() stops hte browser's default behavior: submit the form, reload the page, navigate to another URL
+
+
+  **** React Forms - Textarea ****
+
+  **** React Select ****
+
+
+  ######### Multiple Input, Checkbox, Radio, Portals, Suspense #########
+
+  ######### Transitions, forwardRef, HOC, Sass , Hooks #########
+
+
+**** React Transitions ****
+1. used where loading needed
+2. “UI stays responsive” means the website does not feel frozen or stuck while React is doing a heavy update.
